@@ -1,0 +1,18 @@
+{
+    "Alt-Left":       "StartOfLine",
+    "Alt-Right":      "EndOfLine",
+    "Alt-ShiftLeft":  "SelectToStartOfLine",
+    "Alt-ShiftRight": "SelectToEndOfLine",
+
+    "CtrlUp":         "MoveLinesUp",
+    "CtrlDown":       "MoveLinesDown",
+
+    "CtrlL":          "command-edit:goto",
+    "CtrlJ":          "command:definition",
+
+    "Alt-d":          "command:definition",
+    "Alt-f":          "command:format",
+    "Alt-k":          "command:hover",
+    "Alt-r":          "command:references",
+    "CtrlSpace":      "command:lspcompletion"
+}

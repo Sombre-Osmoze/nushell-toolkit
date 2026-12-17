@@ -1,9 +1,10 @@
 use ../library/paths.nu directory
 
-
-
 use widgets/git.widget.nu git_widget
 use widgets/path.widget.nu path_widget
+use widgets/swift.widget.nu swift_widget
+use widgets/android.widget.nu android_widget
+use widgets/userhost.widget.nu userhost_widget
 
 
 export module dashboard {
@@ -12,8 +13,17 @@ export module dashboard {
         let tree = directory tree $env.PWD
         
         mut widgets = []
+        if (userhost_widget is_needed) {
+            $widgets = ($widgets | append (userhost_widget left_prompt))
+        }
         if (git_widget is_needed $tree.path) {
             $widgets = ($widgets | append (git_widget letft_prompt))
+        }
+        if (swift_widget is_needed $tree.path) {
+            $widgets = ($widgets | append (swift_widget left_prompt $tree.path))
+        }
+        if (android_widget is_needed $tree.path) {
+            $widgets = ($widgets | append (android_widget left_prompt $tree.path))
         }
         if (path_widget is_needed) {
             $widgets = ($widgets | append (path_widget letft_prompt))

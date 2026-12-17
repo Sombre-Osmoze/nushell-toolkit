@@ -9,6 +9,10 @@ use shell.nu dashboard
 
 $env.PROMPT_COMMAND = {|| dashboard create_left_prompt }
 
+# Hooks (overlay auto-load: Swift, …)
+
+source ./hooks.nu
+
 # Zoxide
 
 source ~/.zoxide.nu
@@ -24,8 +28,12 @@ $env.config.ls.clickable_links = true
 $env.config.rm.always_trash = true
 
 ## table
-$env.config.table.mode = 'rounded'
+$env.config.table.mode = 'dots'
 $env.config.table.show_empty = true
+
+## datetime — compact fixed-width format prevents modified column from wrapping
+$env.config.datetime_format.table  = "%d %b %H:%M"  # "05 Jul 18:23" — 12 chars, no wrap
+$env.config.datetime_format.normal = "%Y-%m-%d %H:%M"
 
 ## history
 $env.config.history.max_size = 1_000_000
@@ -46,6 +54,9 @@ $env.config.filesize.precision = 2
 
 ## footer mode
 $env.config.footer_mode = 'auto'
+
+# Colors — DeeperMagma theme (hex overrides, must come last)
+source ./colors.nu
 
 ## Custom
 

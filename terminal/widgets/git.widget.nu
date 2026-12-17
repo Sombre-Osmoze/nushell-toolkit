@@ -11,6 +11,7 @@ export module git_widget {
 
     export def letft_prompt []: nothing -> string {
         let reference_name = git branch --show-current
-        $" ($reference_name)"
+        # neutral.500 — muted, unobtrusive branch indicator
+        $" (ansi { fg: '#706665' })($reference_name)(ansi reset)"
     }
 }

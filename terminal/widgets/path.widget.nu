@@ -21,9 +21,9 @@ export module path_widget {
 		}
 
         let path_segment = if (is-admin) {
-            $"(ansi yellow_bold)($text)"
+            $"(ansi { fg: '#ff8978' attr: 'b' })($text)"
         } else {
-            $"(ansi red_bold)($text)"
+            $"(ansi { fg: '#968d8b' attr: 'b' })($text)"
         }
         $path_segment
     }
