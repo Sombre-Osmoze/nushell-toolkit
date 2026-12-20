@@ -13,3 +13,4 @@ source completions/git.nu
 source completions/bottom.nu
 source completions/tealdeer.nu
 source completions/zellij.nu
+source completions/opencode.nu
