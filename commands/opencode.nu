@@ -1,9 +1,9 @@
 use std/log
 
-module opencode {
+module automations {
 
     # Generate a commit message for the staged changes (commit-msg-writer agent)
-    export def "oc commit" [
+    export def "automations commit" [
         --session(-s): string           # Continue an existing session ID
         --continue(-c)                  # Continue the last session
         --prompt(-p): string = "Write a commit message for my staged changes"
@@ -18,7 +18,7 @@ module opencode {
     }
 
     # Write tests for a subject using the junior-dev agent
-    export def "oc test" [
+    export def "automations write-tests" [
         subject: string                 # What to write tests for
         --session(-s): string           # Continue an existing session ID
         --continue(-c)                  # Continue the last session
@@ -33,7 +33,7 @@ module opencode {
     }
 
     # Critical review of the current diff (review agent, read-only)
-    export def "oc review" [
+    export def "automations review" [
         --session(-s): string           # Continue an existing session ID
         --continue(-c)                  # Continue the last session
     ] {
@@ -48,4 +48,4 @@ module opencode {
 
 }
 
-use opencode *
+use automations *
