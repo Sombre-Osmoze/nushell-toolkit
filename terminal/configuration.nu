@@ -70,11 +70,9 @@ source ./aliases.nu
 # OS specific
 let host = sys host
 print $host
-if $host.name == 'Windows' {
-	source ./windows.nu
-} else if $host.name == 'Darwin' {
-	source ./macos.nu
-} else {
-	source ./void.nu
-}
+
+# Clipboard aliases — source at the TOP LEVEL: aliases defined inside an
+# if-block are scoped to it and do not persist. Edit this line for your
+# platform: ./void.nu (Linux/Void), ./macos.nu (Darwin), ./windows.nu.
+source ./void.nu
 
