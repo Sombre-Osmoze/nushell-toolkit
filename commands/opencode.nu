@@ -80,7 +80,7 @@ module automations {
         --session(-s): string@"nu-complete opencode sessions"  # Continue an existing session ID
         --continue(-c)                # Continue the last session
     ] {
-        let prompt = $"Track down the commit that introduced this bug: ($error). Reproduction/context: ($repro). Write a small test/check command that detects it (exit non-zero when the bug is present, zero when absent), then run git bisect to find the introducing commit. Use ($good) as the known-good commit if provided, otherwise ask me for it."
+        let prompt = $"Track down the commit that introduced this bug: ($error). Reproduction: ($repro). Write a small test/check command that detects the bug: exit non-zero when present, zero when absent. Then run git bisect to find the introducing commit. Use ($good) as the known-good commit if provided, otherwise ask me for it."
         if $continue {
             opencode run --continue --agent build $prompt
         } else if ($session != null) {
