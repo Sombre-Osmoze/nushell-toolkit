@@ -90,6 +90,54 @@ module automations {
         }
     }
 
+    # Generate documentation (doc-and-test-spec-writer agent)
+    export def "automations docs" [
+        subject: string = "the current changes"  # What to document
+        --session(-s): string@"nu-complete opencode sessions"  # Continue an existing session ID
+        --continue(-c)                # Continue the last session
+    ] {
+        let prompt = $"Write documentation for ($subject)."
+        if $continue {
+            opencode run --continue --agent doc-and-test-spec-writer $prompt
+        } else if ($session != null) {
+            opencode run --session $session --agent doc-and-test-spec-writer $prompt
+        } else {
+            opencode run --agent doc-and-test-spec-writer $prompt
+        }
+    }
+
+    # Explain a file (explainer agent)
+    export def "automations file" [
+        path: string                  # File to explain
+        --session(-s): string@"nu-complete opencode sessions"  # Continue an existing session ID
+        --continue(-c)                # Continue the last session
+    ] {
+        let prompt = $"Explain the file ($path): its purpose, how it works, and key details."
+        if $continue {
+            opencode run --continue --agent explainer $prompt
+        } else if ($session != null) {
+            opencode run --session $session --agent explainer $prompt
+        } else {
+            opencode run --agent explainer $prompt
+        }
+    }
+
+    # Plan a task into precise steps (plan agent)
+    export def "automations task" [
+        description: string            # Task to break down into steps
+        --session(-s): string@"nu-complete opencode sessions"  # Continue an existing session ID
+        --continue(-c)                 # Continue the last session
+    ] {
+        let prompt = $"Plan this task into precise steps with acceptance criteria: ($description)."
+        if $continue {
+            opencode run --continue --agent plan $prompt
+        } else if ($session != null) {
+            opencode run --session $session --agent plan $prompt
+        } else {
+            opencode run --agent plan $prompt
+        }
+    }
+
 }
 
 use automations *
