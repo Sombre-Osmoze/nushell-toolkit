@@ -72,8 +72,9 @@ let host = sys host
 print $host
 if $host.name == 'Windows' {
 	source ./windows.nu
-}
-#else if $host.name == 'Void' {
+} else if $host.name == 'Darwin' {
+	source ./macos.nu
+} else {
 	source ./void.nu
-#}
+}
 

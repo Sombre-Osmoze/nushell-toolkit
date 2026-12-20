@@ -209,6 +209,7 @@ Re-exported from the `nu_scripts` submodule.
 ### Clipboard aliases
 
 - **Void Linux** (`terminal/void.nu`): `paste` = `wl-paste`, `copy` = `wl-copy`.
+- **macOS** (`terminal/macos.nu`): `paste` = `pbpaste`, `copy` = `pbcopy`.
 - **Windows** (`terminal/windows.nu`): `paste` = `powershell Get-Clipboard`,
   `copy` = `xcopy.exe`.
 
