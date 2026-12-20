@@ -4,7 +4,7 @@ export module path_widget {
         true # TODO: Support when file/directory has been deleted
     }
 
-    export def letft_prompt []: nothing -> string {
+    export def left_prompt []: nothing -> string {
         mut home = ""
         try {
             if $nu.os-info.name == "windows" {

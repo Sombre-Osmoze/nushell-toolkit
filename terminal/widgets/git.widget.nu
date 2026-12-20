@@ -9,7 +9,7 @@ export module git_widget {
         $gitFolders | is-not-empty
     }
 
-    export def letft_prompt []: nothing -> string {
+    export def left_prompt []: nothing -> string {
         let reference_name = git branch --show-current
         # neutral.500 — muted, unobtrusive branch indicator
         $" (ansi { fg: '#706665' })($reference_name)(ansi reset)"
