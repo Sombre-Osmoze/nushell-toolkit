@@ -60,8 +60,8 @@ source ./colors.nu
 
 ## Custom
 
-source ../commands.nu
 source ../completions.nu
+source ../commands.nu
 source ../library/environments.nu
 
 # Aliases
